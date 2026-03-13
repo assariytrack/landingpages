@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Findhome – Spesialis Hunian Pendatang Baru Jakarta</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #fafafa;
+            color: #1e1e2f;
+            line-height: 1.5;
+        }
+
+        /* fallback Inter via system fonts */
+        h1, h2, h3, .btn {
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header sederhana */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0b3b5c;
+        }
+
+        .logo span {
+            color: #f59e0b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3e50;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #f59e0b;
+        }
+
+        /* tombol */
+        .btn {
+            display: inline-block;
+            background-color: #f59e0b;
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 10px 20px -8px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn:hover {
+            background-color: #e07c0c;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #f59e0b;
+            color: #f59e0b;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        /* hero */
+        .hero {
+            padding: 40px 0 60px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background-color: #e6f0f5;
+            color: #0b3b5c;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0b3b5c;
+        }
+
+        .hero h1 span {
+            color: #f59e0b;
+            border-bottom: 4px solid #f59e0b;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #33475b;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b3b5c;
+        }
+
+        .stat-label {
+            color: #5f6c80;
+            font-size: 0.9rem;
+        }
+
+        .hero-image {
+            background: url('https://placehold.co/600x500/0b3b5c/white?text=Findhome+Guide') no-repeat center;
+            background-size: cover;
+            border-radius: 30px;
+            min-height: 400px;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .hero-image .tag {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-image .tag i {
+            color: #f59e0b;
+        }
+
+        /* bagian value */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0b3b5c;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5f6c80;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border: 1px solid #edf2f7;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+        }
+
+        .value-icon {
+            background-color: #f59e0b10;
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .value-icon i {
+            font-size: 2.2rem;
+            color: #f59e0b;
+        }
+
+        .value-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #0b3b5c;
+        }
+
+        .value-card p {
+            color: #475569;
+        }
+
+        /* area coverage */
+        .area-wrap {
+            background-color: #f2f7fb;
+            border-radius: 50px;
+            padding: 60px 30px;
+            margin: 60px 0;
+        }
+
+        .area-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .area-tag {
+            background: white;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #0b3b5c;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #d1e0eb;
+            transition: 0.2s;
+        }
+
+        .area-tag i {
+            color: #f59e0b;
+            margin-right: 8px;
+        }
+
+        .area-tag:hover {
+            background: #f59e0b;
+            color: white;
+            border-color: #f59e0b;
+        }
+
+        .area-tag:hover i {
+            color: white;
+        }
+
+        /* testimoni */
+        .testimoni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .testimoni-card {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            border: 1px solid #ecf3f9;
+        }
+
+        .testimoni-card .profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 60px;
+            background: #0b3b5c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .profile-name h4 {
+            font-size: 1.2rem;
+        }
+
+        .profile-name p {
+            color: #5f6c80;
+            font-size: 0.9rem;
+        }
+
+        .testimoni-text {
+            font-style: italic;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #f59e0b;
+            letter-spacing: 2px;
+        }
+
+        /* CTA utama */
+        .cta-section {
+            background: linear-gradient(145deg, #0b3b5c 0%, #133f5c 100%);
+            border-radius: 50px;
+            padding: 70px 40px;
+            color: white;
+            text-align: center;
+            margin: 70px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 35px;
+            opacity: 0.9;
+        }
+
+        .cta-flex {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-light {
+            background: white;
+            color: #0b3b5c;
+        }
+
+        .btn-cta-light:hover {
+            background: #f0f4fa;
+        }
+
+        /* footer */
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid #dce8f2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social a {
+            color: #5f6c80;
+            margin-left: 20px;
+            font-size: 1.4rem;
+            transition: color 0.2s;
+        }
+
+        .social a:hover {
+            color: #f59e0b;
+        }
+
+        /* responsif */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- navigasi sederhana -->
+        <nav class="navbar">
+            <div class="logo">Find<span>home</span></div>
+            <div class="nav-links">
+                <a href="#value">Tentang</a>
+                <a href="#area">Area</a>
+                <a href="#testimoni">Cerita</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- hero section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-map-pin" style="margin-right:6px;"></i> Spesialis pendatang baru Jakarta</div>
+                <h1>Pindah ke Jakarta <span>tanpa pusing</span> cari hunian</h1>
+                <p>Dapatkan pendampingan personal + info lingkungan nyata di Jaksel & Jakbar. Kami bantu dari cari kost sampai tahu warung makan favorit lokal.</p>
+                <a href="#kontak" class="btn"><i class="fab fa-whatsapp"></i> Konsultasi gratis via WhatsApp</a>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">properti mitra</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">300+</span>
+                        <span class="stat-label">pendatang baru dibantu</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="tag"><i class="fas fa-check-circle" style="color:#f59e0b;"></i> Sudah cek lingkungan & akses</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- value prop -->
+    <div class="container" id="value">
+        <h2 class="section-title">Kamu pindah, kami urus sisanya</h2>
+        <p class="section-sub">Nggak cuma dikasih listing, kami kenalin tetangga, akses, dan kehidupan nyata sekitar.</p>
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-people-arrows"></i></div>
+                <h3>Specialis pendatang</h3>
+                <p>Kami tahu persis apa yang dicari anak rantau: lingkungan aman, dekat transportasi, dan harga pas.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-video"></i></div>
+                <h3>Video lingkungan asli</h3>
+                <p>Lihat kondisi jalan, warung, dan stasiun sebelum kamu survey. Bukan cuma foto kamar.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>Info mikro-lokal</h3>
+                <p>Dapat bocoran RT terbaik, tempat laundry murah, sampai jadwal sampah dari warga asli.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- area coverage -->
+    <div class="container area-wrap" id="area">
+        <h2 class="section-title">Fokus di Jakarta Selatan & Barat</h2>
+        <p class="section-sub">Kami sudah mapping lingkungan yang nyaman buat pekerja. Bukan sekadar listing, kami tahu sudut-sudutnya.</p>
+        <div class="area-tags">
+            <span class="area-tag"><i class="fas fa-location-dot"></i> Tebet</span>
+            <span class="area-tag"><i class="fas fa-location-dot"></i> Pesanggrahan</span>
+            <span class="area-tag"><i class="fas fa-location-dot"></i> Tomang</span>
+            <span class="area-tag"><i class="fas fa-location-dot"></i> Grogol</span>
+            <span class="area-tag"><i class="fas fa-location-dot"></i> Kembangan</span>
+            <span class="area-tag"><i class="fas fa-location-dot"></i> Puri</span>
+            <span class="area-tag"><i class="fas fa-location-dot"></i> Kuningan (area penyangga)</span>
+        </div>
+        <p style="text-align:center; margin-top: 40px;"><i class="fas fa-circle-info" style="color:#f59e0b;"></i> Area lain? Tetap tanya, kami punya jaringan.</p>
+    </div>
+
+    <!-- testimoni -->
+    <div class="container" id="testimoni">
+        <h2 class="section-title">Cerita mereka yang pindah bareng Findhome</h2>
+        <div class="testimoni-grid">
+            <div class="testimoni-card">
+                <div class="profile">
+                    <div class="profile-img">RD</div>
+                    <div class="profile-name">
+                        <h4>Rizky Dwiyanto</h4>
+                        <p>Karyawan bank, pindah ke TB Simatupang</p>
+                    </div>
+                </div>
+                <div class="testimoni-text">"Awalnya galau milih kost, untung ada Findhome. Mereka anterin lihat kamar sekaligus nunjukin jalan ke kantor. Bener-bener kayak kakak sendiri."</div>
+                <div class="stars">★★★★★</div>
+            </div>
+            <div class="testimoni-card">
+                <div class="profile">
+                    <div class="profile-img">SN</div>
+                    <div class="profile-name">
+                        <h4>Siti Nurhaliza</h4>
+                        <p>Digital marketing, pindah ke Tomang</p>
+                    </div>
+                </div>
+                <div class="testimoni-text">"Dapet kamar dekat stasiin, terus dikasih info warung nasi uduk enak buat sarapan. Findhome tuh guide, bukan cuma agen properti."</div>
+                <div class="stars">★★★★★</div>
+            </div>
+            <div class="testimoni-card">
+                <div class="profile">
+                    <div class="profile-img">AM</div>
+                    <div class="profile-name">
+                        <h4>Andre Manurung</h4>
+                        <p>Engineer di kawasan Kuningan</p>
+                    </div>
+                </div>
+                <div class="testimoni-text">"Budget pas-pasan tapi mau deket kantor. Findhome kasih opsi di Tebet, harga 50% lebih murah dari Kuningan. Best decision ever."</div>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- call to action utama (kontak) -->
+    <div class="container" id="kontak">
+        <div class="cta-section">
+            <h2>Siap pindah tanpa drama?</h2>
+            <p>Tim Findhome siap bantu cari hunian sesuai budget, lokasi kerja, dan gaya hidupmu. Gratis, tanpa biaya pendaftaran.</p>
+            <div class="cta-flex">
+                <a href="#" class="btn btn-cta-light"><i class="fab fa-whatsapp"></i> Chat via WhatsApp</a>
+                <a href="#" class="btn btn-outline" style="background:transparent; color:white; border-color:white;">+62 812-xxxx-xxxx</a>
+            </div>
+            <p style="margin-top: 30px; font-size:1rem;"><i class="fas fa-clock"></i> Respon rata-rata < 5 menit</p>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="container">
+        <div class="footer">
+            <div class="logo" style="font-size:22px;">Find<span>home</span> — panduan hunian pendatang baru</div>
+            <div class="social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <p style="text-align:center; color:#8f9eb2; padding: 20px 0 40px;">© 2026 Findhome. Melayani pindahan dengan hati.</p>
+    </div>
+</body>
+</html>
